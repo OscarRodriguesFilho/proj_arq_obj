@@ -1,0 +1,726 @@
+{
+  "info": {
+    "_postman_id": "9f0d8b9e-7f9f-4b1f-9c7a-001122334455",
+    "name": "Mini Spotify API",
+    "description": "Coleção Postman para testar a API Mini Spotify em Spring Boot.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "usuarioId",
+      "value": "1"
+    },
+    {
+      "key": "artistaId",
+      "value": "1"
+    },
+    {
+      "key": "albumId",
+      "value": "1"
+    },
+    {
+      "key": "musicaId",
+      "value": "1"
+    },
+    {
+      "key": "playlistId",
+      "value": "1"
+    },
+    {
+      "key": "curtidaId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "Criar usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Oscar\",\n  \"email\": \"oscar@email.com\",\n  \"tipoPlano\": \"PREMIUM\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar usuarios",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar usuario por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{usuarioId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Oscar Filho\",\n  \"email\": \"oscar@email.com\",\n  \"tipoPlano\": \"FREE\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{usuarioId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar usuario",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{usuarioId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{usuarioId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artistas",
+      "item": [
+        {
+          "name": "Criar artista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Coldplay\",\n  \"generoMusical\": \"Rock\",\n  \"paisOrigem\": \"Reino Unido\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artistas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar artistas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/artistas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artistas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar artista por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/artistas/{{artistaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artistas",
+                "{{artistaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar artista",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Coldplay\",\n  \"generoMusical\": \"Alternative Rock\",\n  \"paisOrigem\": \"Reino Unido\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artistas/{{artistaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artistas",
+                "{{artistaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar artista",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/artistas/{{artistaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "artistas",
+                "{{artistaId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Albuns",
+      "item": [
+        {
+          "name": "Criar album",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Parachutes\",\n  \"dataLancamento\": \"2000-07-10\",\n  \"artistaId\": {{artistaId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/albuns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "albuns"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar albuns",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/albuns",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "albuns"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar album por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/albuns/{{albumId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "albuns",
+                "{{albumId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar album",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Parachutes (Remaster)\",\n  \"dataLancamento\": \"2000-07-10\",\n  \"artistaId\": {{artistaId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/albuns/{{albumId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "albuns",
+                "{{albumId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar album",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/albuns/{{albumId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "albuns",
+                "{{albumId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Musicas",
+      "item": [
+        {
+          "name": "Criar musica",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Yellow\",\n  \"duracaoSegundos\": 269,\n  \"numeroFaixa\": 5,\n  \"albumId\": {{albumId}},\n  \"artistaId\": {{artistaId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/musicas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "musicas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar musicas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/musicas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "musicas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar musica por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/musicas/{{musicaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "musicas",
+                "{{musicaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar musica",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Yellow (Live)\",\n  \"duracaoSegundos\": 300,\n  \"numeroFaixa\": 5,\n  \"albumId\": {{albumId}},\n  \"artistaId\": {{artistaId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/musicas/{{musicaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "musicas",
+                "{{musicaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reproduzir musica",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-USER-ID",
+                "value": "{{usuarioId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/musicas/{{musicaId}}/reproduzir",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "musicas",
+                "{{musicaId}}",
+                "reproduzir"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar musica",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/musicas/{{musicaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "musicas",
+                "{{musicaId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        {
+          "name": "Criar playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Favoritas\",\n  \"publica\": true,\n  \"usuarioId\": {{usuarioId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/playlists",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "playlists"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar playlists",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/playlists",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "playlists"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar playlist por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/playlists/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar playlist",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Favoritas Atualizada\",\n  \"publica\": false,\n  \"usuarioId\": {{usuarioId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/playlists/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Adicionar musica na playlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-USER-ID",
+                "value": "{{usuarioId}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/playlists/{{playlistId}}/musicas/{{musicaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}",
+                "musicas",
+                "{{musicaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar playlist",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/playlists/{{playlistId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Curtidas",
+      "item": [
+        {
+          "name": "Criar curtida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{usuarioId}},\n  \"musicaId\": {{musicaId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/curtidas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curtidas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar curtidas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/curtidas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curtidas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar curtida por id",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/curtidas/{{curtidaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curtidas",
+                "{{curtidaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Atualizar curtida",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuarioId\": {{usuarioId}},\n  \"musicaId\": {{musicaId}}\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/curtidas/{{curtidaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curtidas",
+                "{{curtidaId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Deletar curtida",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/curtidas/{{curtidaId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "curtidas",
+                "{{curtidaId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Relatorios",
+      "item": [
+        {
+          "name": "Top musicas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/relatorios/top-musicas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "relatorios",
+                "top-musicas"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
